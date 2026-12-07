@@ -69,7 +69,7 @@ if not DEBUG:
 # Header/cookie hardening adisional (funsiona iha DEBUG=True no False hotu -
 # balun ne'e joga default Django 4+ nian ona, hakerek explisitu deit atu klaru)
 SECURE_CONTENT_TYPE_NOSNIFF = True
-SECURE_REFERRER_POLICY = "same-origin"
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"  # OSM menolak tile tanpa Referer (403)
 X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"

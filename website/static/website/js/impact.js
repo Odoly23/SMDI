@@ -39,8 +39,9 @@
   if (!points.length) return;
 
   var map = L.map(mapEl, { scrollWheelZoom: false, tap: true }).setView([-8.8, 125.7], 8);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 14,
+    referrerPolicy: "strict-origin-when-cross-origin",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);
   map.on("focus", function () { map.scrollWheelZoom.enable(); });

@@ -456,3 +456,9 @@ class HomeV2SliderTests(TestCase):
         self.assertIn("carousel-control-next", html)
         self.assertIn("Saida mak Ami Halo", html)
         self.assertNotIn("Saida ne'ebé Ami Halo", html)
+
+
+class MapTilesPolicyTests(TestCase):
+    def test_referrer_policy_lets_osm_tiles_work(self):
+        r = self.client.get("/")
+        self.assertEqual(r["Referrer-Policy"], "strict-origin-when-cross-origin")
