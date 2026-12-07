@@ -72,7 +72,7 @@ def build_csp(nonce):
         "default-src 'self'",
         f"script-src 'self' 'nonce-{nonce}' https://www.googletagmanager.com",
         "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://s01.flagcounter.com "
+        "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com https://server.arcgisonline.com https://s01.flagcounter.com "
         "https://www.googletagmanager.com https://*.google-analytics.com",
         "font-src 'self' data:",
         "connect-src 'self' https://router.project-osrm.org https://*.google-analytics.com "

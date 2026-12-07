@@ -39,7 +39,7 @@
       </div>
 
       <div class="col-lg-4">
-        <div class="mdi-card news-detail-box">
+        <div class="mdi-card news-detail-box h-auto">
           <h3><i class="bi bi-info-circle text-mdi-red me-2"></i><span >{% trans "Detail Data" %}</span></h3>
           <ul class="list-unstyled small mb-0">
             <li class="mb-3">
@@ -83,7 +83,7 @@
         </div>
 
         {% if post.gallery_images.all %}
-        <div class="mdi-card mt-4 text-center">
+        <div class="mdi-card mt-4 text-center h-auto">
           <i class="bi bi-images text-mdi-gold" style="font-size:1.6rem;"></i>
           <p class="small mb-0 mt-2">{{ post.gallery_images.count }} <span >{% trans "photos in this story" %}</span></p>
         </div>

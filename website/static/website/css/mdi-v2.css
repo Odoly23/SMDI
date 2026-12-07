@@ -357,3 +357,20 @@ main:focus{ outline:none; }
 .mdi-slider .carousel-control-prev,.mdi-slider .carousel-control-next{ width:4rem; }
 @media (max-width:767.98px){ .mdi-slider .carousel-control-prev,.mdi-slider .carousel-control-next{ display:none; } }
 .mdi-slider .mdi-ledger{ margin-top:0; }
+
+/* ---------- 21. Peta: ukuran nyaman di HP dan komputer ---------- */
+.mdi-map--leaflet #mdiImpactMap{ height:clamp(20rem,58vh,34rem); }
+.mdi-map #mdiLeafletMap{ height:100%; min-height:clamp(20rem,50vh,32rem); }
+.mdi-map--leaflet .leaflet-control-layers,.mdi-map .leaflet-control-layers{ border-radius:10px; box-shadow:0 8px 22px -12px rgba(0,0,0,.5); }
+.mdi-map .leaflet-popup-content,.mdi-map--leaflet .leaflet-popup-content{ font-family:var(--mdi-font-body); font-size:.95rem; }
+@media (max-width:575.98px){
+  .mdi-map--leaflet .leaflet-control-zoom{ display:none; }
+  .mdi-map--leaflet .leaflet-popup-content{ max-width:70vw; }
+}
+
+/* ---------- 21. Peta: ukuran nyaman di HP dan komputer ---------- */
+.mdi-map--leaflet #mdiImpactMap{ height:clamp(20rem,58vh,34rem); }
+.mdi-map #mdiLeafletMap{ height:100%; min-height:clamp(20rem,50vh,32rem); }
+.mdi-map .leaflet-control-layers,.mdi-map--leaflet .leaflet-control-layers{ border-radius:10px; box-shadow:0 8px 22px -12px rgba(0,0,0,.5); }
+.mdi-map .leaflet-popup-content,.mdi-map--leaflet .leaflet-popup-content{ font-family:var(--mdi-font-body); font-size:.95rem; }
+@media (max-width:575.98px){ .mdi-map--leaflet .leaflet-popup-content{ max-width:70vw; } }

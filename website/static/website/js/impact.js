@@ -39,11 +39,17 @@
   if (!points.length) return;
 
   var map = L.map(mapEl, { scrollWheelZoom: false, tap: true }).setView([-8.8, 125.7], 8);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  var streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 14,
-    referrerPolicy: "strict-origin-when-cross-origin",
+    referrerPolicy: 'strict-origin-when-cross-origin',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-  }).addTo(map);
+  });
+  var satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 14,
+    attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics'
+  });
+  streetLayer.addTo(map);
+  L.control.layers({ 'Street': streetLayer, 'Satellite': satLayer }, null, { position: 'topright', collapsed: true }).addTo(map);
   map.on("focus", function () { map.scrollWheelZoom.enable(); });
   map.on("blur", function () { map.scrollWheelZoom.disable(); });
 

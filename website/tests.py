@@ -462,3 +462,11 @@ class MapTilesPolicyTests(TestCase):
     def test_referrer_policy_lets_osm_tiles_work(self):
         r = self.client.get("/")
         self.assertEqual(r["Referrer-Policy"], "strict-origin-when-cross-origin")
+
+
+class NewsDetailLayoutTests(TestCase):
+    def test_sidebar_cards_do_not_force_full_height(self):
+        n = NewsPost.objects.create(title="T", slug="t", excerpt="e", published_date="2026-01-01")
+        html = self.client.get(f"/news/{n.slug}/").content.decode()
+        self.assertIn("news-detail-box h-auto", html)
+        self.assertIn("server.arcgisonline.com", self.client.get("/")["Content-Security-Policy"] + self.client.get("/").get("Content-Security-Policy-Report-Only", ""))

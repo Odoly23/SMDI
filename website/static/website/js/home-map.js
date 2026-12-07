@@ -11,11 +11,17 @@ window.MDI.initHomeMap = function(){
 
   var map = L.map('mdiLeafletMap', { scrollWheelZoom: false }).setView([lat, lng], 15);
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  var streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     referrerPolicy: 'strict-origin-when-cross-origin',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-  }).addTo(map);
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  });
+  var satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics'
+  });
+  streetLayer.addTo(map);
+  L.control.layers({ 'Street': streetLayer, 'Satellite': satLayer }, null, { position: 'topright', collapsed: true }).addTo(map);
 
   L.control.scale({ imperial: false }).addTo(map);
 
