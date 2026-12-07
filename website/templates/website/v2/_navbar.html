@@ -21,7 +21,7 @@
 <nav class="navbar navbar-expand-xl navbar-mdi mdi-nav sticky-top" aria-label="{% trans 'Main menu' %}">
   <div class="container">
     <a class="navbar-brand mdi-brand" href="{% url 'website:home' %}">
-      <img src="{% static 'website/img/logo-mdi.png' %}" alt="Logo {{ site_config.site_name }}" width="46" height="46">
+      <img src="{% static 'website/img/logo-mdi-96.webp' %}" alt="Logo {{ site_config.site_name }}" width="46" height="46">
       <span class="mdi-brand__text"><strong>{{ site_config.site_name }}</strong>{% if site_config.tagline %}<span>{{ site_config.tagline|truncatechars:34 }}</span>{% endif %}</span>
     </a>
     <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mdiNavbar" aria-controls="mdiNavbar" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-list" aria-hidden="true"></i></button>

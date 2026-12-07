@@ -470,3 +470,18 @@ class NewsDetailLayoutTests(TestCase):
         html = self.client.get(f"/news/{n.slug}/").content.decode()
         self.assertIn("news-detail-box h-auto", html)
         self.assertIn("server.arcgisonline.com", self.client.get("/")["Content-Security-Policy"] + self.client.get("/").get("Content-Security-Policy-Report-Only", ""))
+
+
+class V2AssetsTests(TestCase):
+    def test_v2_uses_slim_assets_and_skips_missing_photos(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn("bootstrap.v2.min.css", html)
+        self.assertIn("mdi-icons.css", html)
+        self.assertNotIn("bootstrap-icons.min.css", html)
+
+    def test_file_ok_filter_handles_missing_file(self):
+        from .templatetags.media_extras import file_ok
+        n = NewsPost.objects.create(title="T2", slug="t2", excerpt="e", published_date="2026-01-01")
+        n.image.name = "website/news/tidak-ada.jpg"
+        self.assertFalse(file_ok(n.image))
+        self.assertFalse(file_ok(None))

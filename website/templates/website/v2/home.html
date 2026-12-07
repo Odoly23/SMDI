@@ -15,7 +15,7 @@
     <div class="carousel-inner">
       {% for slide in slides %}
       <div class="carousel-item{% if forloop.first %} active{% endif %}">
-        <div class="mdi-slide" style="background-image:url('{{ slide.image.url }}');">
+        <div class="mdi-slide" style="background-image:url('{{ slide.image|thumb:1600 }}');">
           <div class="container">
             <div class="mdi-slide__copy">
               <p class="mdi-kicker mdi-kicker--light"><span class="mdi-kicker__ray" aria-hidden="true"></span><span data-i18n-multi="{{ slide|i18n_json:'kicker' }}">{{ slide.kicker }}</span></p>
@@ -173,7 +173,7 @@
       <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 120 %}">
         <a class="mdi-tile" href="{{ a.get_absolute_url }}">
           <span class="mdi-tile__media">
-            {% if a.image %}<img src="{{ a.image|thumb:640 }}" alt="" loading="lazy" decoding="async" width="640" height="400">
+            {% if a.image|file_ok %}<img src="{{ a.image|thumb:640 }}" alt="" loading="lazy" decoding="async" width="640" height="400">
             {% else %}<span class="mdi-tile__ph" aria-hidden="true"><i class="bi bi-sun"></i></span>{% endif %}
           </span>
           <span class="mdi-tile__body">
@@ -203,7 +203,7 @@
         <div class="col-lg-7" data-aos="fade-up">
           <article class="mdi-lead-story">
             <a class="mdi-lead-story__media" href="{% url 'website:news_detail' post.slug %}" tabindex="-1" aria-hidden="true">
-              {% if post.image %}<img src="{{ post.image|thumb:900 }}" alt="" loading="lazy" decoding="async" width="900" height="560">
+              {% if post.image|file_ok %}<img src="{{ post.image|thumb:900 }}" alt="" loading="lazy" decoding="async" width="900" height="560">
               {% else %}<span class="mdi-tile__ph"><i class="bi bi-newspaper"></i></span>{% endif %}
             </a>
             <time class="mdi-muted" datetime="{{ post.published_date|date:'Y-m-d' }}">{{ post.published_date|date:"d F Y" }}</time>
@@ -241,7 +241,7 @@
           <h3><a href="{% url 'website:article_detail' art.slug %}">{{ art.title }}</a></h3>
           <p>{{ art.excerpt }}</p>
           <footer class="mdi-byline">
-            {% if art.author.profile.photo %}<img class="mdi-avatar" src="{{ art.author.profile.photo|thumb:160 }}" alt="" loading="lazy" decoding="async" width="40" height="40">
+            {% if art.author.profile.photo|file_ok %}<img class="mdi-avatar" src="{{ art.author.profile.photo|thumb:160 }}" alt="" loading="lazy" decoding="async" width="40" height="40">
             {% else %}<span class="mdi-avatar" aria-hidden="true">{{ art.author.get_full_name|default:art.author.username|slice:":1" }}</span>{% endif %}
             <span><strong>{{ art.author.get_full_name|default:art.author.username }}</strong>{% if art.author.profile.position %}<span class="mdi-muted">, {{ art.author.profile.position }}</span>{% endif %}<br><time class="mdi-muted" datetime="{{ art.published_date|date:'Y-m-d' }}">{{ art.published_date|date:"d F Y" }}</time></span>
           </footer>
@@ -265,7 +265,7 @@
     <div class="mdi-org">
       <div class="mdi-org__top">
         <div class="mdi-node mdi-node--top" data-aos="fade">
-          {% if top.photo %}<img src="{{ top.photo|thumb:300 }}" alt="" class="mdi-node__photo" loading="lazy" decoding="async" width="72" height="72">
+          {% if top.photo|file_ok %}<img src="{{ top.photo|thumb:300 }}" alt="" class="mdi-node__photo" loading="lazy" decoding="async" width="72" height="72">
           {% else %}<span class="mdi-avatar mdi-avatar--lg" aria-hidden="true">{{ top.name|slice:":1" }}</span>{% endif %}
           <strong>{{ top.name }}</strong>
           <span>{{ top.position }}</span>
@@ -275,7 +275,7 @@
       <ul class="mdi-org__row" data-aos="fade-up" data-aos-delay="150">
         {% for mid in top.children.all %}
         <li><div class="mdi-node">
-          {% if mid.photo %}<img src="{{ mid.photo|thumb:300 }}" alt="" class="mdi-node__photo" loading="lazy" decoding="async" width="72" height="72">
+          {% if mid.photo|file_ok %}<img src="{{ mid.photo|thumb:300 }}" alt="" class="mdi-node__photo" loading="lazy" decoding="async" width="72" height="72">
           {% else %}<span class="mdi-avatar" aria-hidden="true">{{ mid.name|slice:":1" }}</span>{% endif %}
           <strong>{{ mid.name }}</strong>
           <span>{{ mid.position }}</span>
@@ -321,7 +321,7 @@
     </header>
     <ul class="mdi-partners list-unstyled" data-aos="fade">
       {% for p in partners %}
-      <li>{% if p.logo %}<img src="{{ p.logo|thumb:320 }}" alt="{{ p.name }}" loading="lazy" decoding="async" height="44">{% else %}<span class="mdi-partners__name">{{ p.name }}</span>{% endif %}</li>
+      <li>{% if p.logo|file_ok %}<img src="{{ p.logo|thumb:320 }}" alt="{{ p.name }}" loading="lazy" decoding="async" height="44">{% else %}<span class="mdi-partners__name">{{ p.name }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
   </div>

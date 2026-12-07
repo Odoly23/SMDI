@@ -20,9 +20,10 @@
 
 <link rel="preload" href="{% static 'website/vendor/fonts/mdi/plus-jakarta-sans-latin-800-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'website/vendor/fonts/mdi/inter-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'website/vendor/bootstrap-icons-mdi/mdi-icons.woff2' %}" as="font" type="font/woff2" crossorigin>
 {# Semua aset memakai salinan lokal (vendor/) supaya lolos CSP dan tidak bergantung CDN #}
-<link rel="stylesheet" href="{% static 'website/vendor/bootstrap/css/bootstrap.min.css' %}">
-<link rel="stylesheet" href="{% static 'website/vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/vendor/bootstrap/css/bootstrap.v2.min.css' %}">
+<link rel="stylesheet" href="{% static 'website/vendor/bootstrap-icons-mdi/mdi-icons.css' %}">
 <link rel="stylesheet" href="{% static 'website/vendor/aos/aos.css' %}">
 <noscript><style>[data-aos]{opacity:1!important;transform:none!important;pointer-events:auto!important}</style></noscript>
 <link rel="stylesheet" href="{% static 'website/css/mdi-v2.css' %}?v={{ ASSET_V }}">
