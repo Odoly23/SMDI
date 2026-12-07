@@ -10,6 +10,9 @@ msgstr ""
 msgid "MDI highlights"
 msgstr "Sorotan MDI"
 
+msgid "Use two fingers to move the map"
+msgstr "Gunakan dua jari untuk menggeser peta"
+
 msgid "Years of work"
 msgstr "Tahun berkarya"
 

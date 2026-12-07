@@ -2,6 +2,11 @@
 {% load static i18n i18n_extras media_extras %}
 {% block title %}{% trans "Home" %}{% endblock %}
 
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'website/vendor/leaflet/css/leaflet.css' %}">
+<link rel="stylesheet" href="{% static 'website/vendor/leaflet-routing/css/leaflet-routing-machine.css' %}">
+{% endblock %}
+
 {% block content %}
 {% if slides %}
 {# ============================ SLIDER ============================ #}
@@ -302,7 +307,7 @@
       <h2 class="mdi-head__title">{% trans "Our Areas of Work" %}</h2>
       <p class="mdi-head__lead">{% trans "Click a circle to see activities in that municipality." %}</p>
     </header>
-    <div class="mdi-map--leaflet" data-aos="fade-up"><div id="mdiImpactMap" data-points-id="impactPoints" data-more="{% trans 'View activities' %}" data-unit="{% trans 'activities' %}" role="img" aria-label="{% trans 'Map of municipalities where MDI works' %}"></div></div>
+    <div class="mdi-map--leaflet"><div id="mdiImpactMap" data-points-id="impactPoints" data-hint="{% trans 'Use two fingers to move the map' %}" data-more="{% trans 'View activities' %}" data-unit="{% trans 'activities' %}" role="img" aria-label="{% trans 'Map of municipalities where MDI works' %}"></div></div>
     {{ impact_points|json_script:"impactPoints" }}
     <ul class="mdi-impact-links">
       {% for p in impact_points %}<li><a class="mdi-tag" href="{% url 'website:what_we_do' %}?mun={{ p.name|urlencode }}">{{ p.name }} · {{ p.count }}</a></li>{% endfor %}
@@ -331,8 +336,8 @@
 {# ============================ KONTAKTU + PETA ============================ #}
 <section id="kontaktu" class="mdi-section mdi-section--flush">
   <div class="container">
-    <div class="row g-0 mdi-contact" data-aos="fade-up">
-      <div class="col-lg-5 mdi-contact__info">
+    <div class="row g-0 mdi-contact">
+      <div class="col-lg-5 mdi-contact__info" data-aos="fade">
         <h2 class="mdi-head__title">{% trans "Our Location" %}</h2>
         <address>
           <strong>{{ site_config.site_name }}</strong><br>
@@ -350,7 +355,7 @@
       </div>
       <div class="col-lg-7">
         <div class="mdi-map">
-          <div id="mdiLeafletMap" style="height:100%;min-height:22rem"
+          <div id="mdiLeafletMap" data-hint="{% trans 'Use two fingers to move the map' %}"
                data-lat="{{ site_config.latitude }}" data-lng="{{ site_config.longitude }}"
                data-name="{{ site_config.site_name }}" data-address="{{ site_config.activity_location_name }}"></div>
         </div>

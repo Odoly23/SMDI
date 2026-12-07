@@ -10,6 +10,9 @@ msgstr ""
 msgid "MDI highlights"
 msgstr "MDI highlights"
 
+msgid "Use two fingers to move the map"
+msgstr "Use two fingers to move the map"
+
 msgid "Years of work"
 msgstr "Years of work"
 

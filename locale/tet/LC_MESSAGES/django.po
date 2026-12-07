@@ -10,6 +10,9 @@ msgstr ""
 msgid "MDI highlights"
 msgstr "Destaque MDI"
 
+msgid "Use two fingers to move the map"
+msgstr "Uza liman rua atu book mapa"
+
 msgid "Years of work"
 msgstr "Tinan servisu"
 

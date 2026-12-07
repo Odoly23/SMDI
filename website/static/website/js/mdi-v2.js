@@ -17,6 +17,19 @@
     window.bootstrap.Carousel.getOrCreateInstance(hero, { ride: false, interval: false }).pause();
   }
 
+  /* peta di layar sentuh: satu jari menggulir halaman, dua jari menggeser/zoom peta */
+  ["mdiLeafletMap", "mdiImpactMap"].forEach(function (id) {
+    var el = document.getElementById(id), t;
+    if (!el) return;
+    el.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 1) {
+        el.classList.add("mdi-map-hint");
+        clearTimeout(t);
+        t = setTimeout(function () { el.classList.remove("mdi-map-hint"); }, 1600);
+      } else { el.classList.remove("mdi-map-hint"); }
+    }, { passive: true });
+  });
+
   /* 0b. Navbar: bayangan halus setelah scroll (respons atas aksi pengguna) */
   var nav = document.querySelector(".mdi-nav");
   if (nav) {

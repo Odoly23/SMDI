@@ -485,3 +485,13 @@ class V2AssetsTests(TestCase):
         n.image.name = "website/news/tidak-ada.jpg"
         self.assertFalse(file_ok(n.image))
         self.assertFalse(file_ok(None))
+
+
+class LeafletAssetsTests(TestCase):
+    def test_v2_loads_leaflet_css_and_layer_icons_exist(self):
+        from django.contrib.staticfiles import finders
+        html = self.client.get("/").content.decode()
+        self.assertIn("leaflet/css/leaflet.css", html)
+        self.assertIn("data-hint", html)
+        self.assertIsNotNone(finders.find("website/vendor/leaflet/css/images/layers.png"))
+        self.assertNotIn('class="mdi-map--leaflet" data-aos', html)

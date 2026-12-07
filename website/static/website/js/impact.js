@@ -38,7 +38,7 @@
   try { points = JSON.parse(dataEl.textContent) || []; } catch (e) { return; }
   if (!points.length) return;
 
-  var map = L.map(mapEl, { scrollWheelZoom: false, tap: true }).setView([-8.8, 125.7], 8);
+  var map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false }).setView([-8.8, 125.7], 8);
   var streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 14,
     referrerPolicy: 'strict-origin-when-cross-origin',

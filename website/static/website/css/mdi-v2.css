@@ -296,7 +296,6 @@ main:focus{ outline:none; }
 .mdi-ledger__item dd::after{ content:""; display:block; width:1.75rem; height:3px; margin-top:.7rem; background:var(--mdi-red); }
 
 /* AOS: halus & tidak mengganggu fokus keyboard */
-[data-aos]{ will-change:opacity,transform; }
 @media (prefers-reduced-motion:reduce){ [data-aos]{ opacity:1 !important; transform:none !important; transition:none !important; } }
 
 /* ---------- 19. Integrasi situs (v2) ---------- */
@@ -374,3 +373,11 @@ main:focus{ outline:none; }
 .mdi-map .leaflet-control-layers,.mdi-map--leaflet .leaflet-control-layers{ border-radius:10px; box-shadow:0 8px 22px -12px rgba(0,0,0,.5); }
 .mdi-map .leaflet-popup-content,.mdi-map--leaflet .leaflet-popup-content{ font-family:var(--mdi-font-body); font-size:.95rem; }
 @media (max-width:575.98px){ .mdi-map--leaflet .leaflet-popup-content{ max-width:70vw; } }
+
+/* Leaflet di dalam .mdi-body: jangan paksa gambar tile/penanda ikut aturan img global */
+.mdi-body .leaflet-container img{ max-width:none !important; max-height:none !important; }
+.leaflet-container{ font-family:var(--mdi-font-body); touch-action:pan-y pinch-zoom; }
+.leaflet-container .leaflet-control-attribution{ font-size:.7rem; }
+#mdiLeafletMap,#mdiImpactMap{ position:relative; }
+.mdi-map-hint::after{ content:attr(data-hint); position:absolute; inset:0; z-index:1000; display:grid; place-items:center; padding:1rem; text-align:center; color:#fff; font-weight:600; background:rgba(21,21,23,.55); pointer-events:none; }
+.mdi-map #mdiLeafletMap{ min-height:clamp(20rem,50vh,32rem); height:100%; }

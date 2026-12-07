@@ -13,6 +13,7 @@ LOCALE_DIR = BASE_DIR / "locale"
 # msgid (English, as written in templates) -> {"tet": .., "id": .., "pt": .., "en": ..}
 STRINGS = {
     "MDI highlights": {"tet": "Destaque MDI", "id": "Sorotan MDI", "pt": "Destaques do MDI", "en": "MDI highlights"},
+    "Use two fingers to move the map": {"tet": "Uza liman rua atu book mapa", "id": "Gunakan dua jari untuk menggeser peta", "pt": "Use dois dedos para mover o mapa", "en": "Use two fingers to move the map"},
     "Years of work": {"tet": "Tinan servisu", "id": "Tahun berkarya", "pt": "Anos de trabalho", "en": "Years of work"},
     "Pillar %(n)s": {"tet": "Pilar %(n)s", "id": "Pilar %(n)s", "pt": "Pilar %(n)s", "en": "Pillar %(n)s"},
     "Main menu": {"tet": "Menu prinsipál", "id": "Menu utama", "pt": "Menu principal", "en": "Main menu"},

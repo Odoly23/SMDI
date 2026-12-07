@@ -9,7 +9,7 @@ window.MDI.initHomeMap = function(){
   var placeName = mapEl.getAttribute('data-name') || 'Mata Dalan Institute';
   var placeAddress = mapEl.getAttribute('data-address') || '';
 
-  var map = L.map('mdiLeafletMap', { scrollWheelZoom: false }).setView([lat, lng], 15);
+  var map = L.map('mdiLeafletMap', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false }).setView([lat, lng], 15);
 
   var streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
